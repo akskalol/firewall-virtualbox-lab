@@ -1,0 +1,15 @@
+# Keep virtual disks, snapshots, installers and configuration exports private
+*.vdi
+*.vmdk
+*.vbox*
+*.ova
+*.ovf
+*.iso
+*.sav
+Snapshots/
+config*.xml
+*.pcap
+*.pcapng
+*.key
+*.pem
+.env*
