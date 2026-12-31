@@ -4,11 +4,17 @@ This VMware Workstation lab brings Debian authentication logs and Windows event 
 
 ## Build progress
 
-| Guest | vCPUs | RAM | Disk | Last verified milestone |
+| Guest | vCPUs | RAM | Disk | Installation status |
 | --- | ---: | ---: | ---: | --- |
 | Kali Linux 2026.4 | 2 | 2 GB | 25 GB | Booted and received a DHCP lease |
 | Debian 13 with Xfce selected | 2 | 4 GB | 50 GB | Booted and received a DHCP lease |
-| Windows 11 Pro | 2 | 6 GB | 80 GB | Virtual TPM added. Windows reached account setup |
+| Windows 11 Pro | 2 | 6 GB | 80 GB | Setup complete with virtual TPM. WIN11-SOC received a DHCP lease |
+
+## Windows 11 installation notes
+
+Windows Setup initially stopped at the TPM 2.0 check. With the VM powered off, I enabled partial encryption in VMware Workstation and added a virtual Trusted Platform Module. I booted the installer from the virtual SATA CD/DVD drive and completed Windows 11 Pro setup.
+
+VMware recorded a boot through Windows Boot Manager and a NAT DHCP lease for `WIN11-SOC`. All three guests have now received leases on the same subnet. The next milestone is to install Splunk Enterprise on Debian and verify that Windows can reach its receiver on TCP 9997.
 
 ## Planned log flow
 
