@@ -1,0 +1,7 @@
+index=main earliest=-24h source="/var/log/auth.log"
+| stats count latest(_time) as last_seen by host source
+| convert ctime(last_seen)
+
+index=main earliest=-24h (source="WinEventLog:*" OR source="XmlWinEventLog:*")
+| stats count latest(_time) as last_seen by host source
+| convert ctime(last_seen)

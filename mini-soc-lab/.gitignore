@@ -1,0 +1,8 @@
+*
+!.gitignore
+!README.md
+!GUIDE.md
+!Start-Kali.cmd
+!inputs.conf
+!verification.spl
+!*.vmx.example

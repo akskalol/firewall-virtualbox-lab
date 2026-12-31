@@ -1,0 +1,37 @@
+# Mini SOC lab
+
+This VMware Workstation lab brings Debian authentication logs and Windows event logs together in Splunk Enterprise. All three guests use the same VMware NAT network.
+
+## Build progress
+
+| Guest | vCPUs | RAM | Disk | Last verified milestone |
+| --- | ---: | ---: | ---: | --- |
+| Kali Linux 2026.4 | 2 | 2 GB | 25 GB | Booted and received a DHCP lease |
+| Debian 13 with Xfce selected | 2 | 4 GB | 50 GB | Booted and received a DHCP lease |
+| Windows 11 Pro | 2 | 6 GB | 80 GB | Virtual TPM added. Windows reached account setup |
+
+## Planned log flow
+
+~~~mermaid
+flowchart LR
+  W["Windows Security, System and Application"] --> F["Universal Forwarder"]
+  F -->|TCP 9997| S["Splunk Enterprise on Debian"]
+  A["Debian /var/log/auth.log"] --> S
+  S --> UI["Splunk Web on port 8000"]
+~~~
+
+Kali is a separate lab guest. It has no forwarding role in this design.
+
+## Reproduce the lab
+
+1. Follow the [student setup guide](GUIDE.md). Use Debian 13 as the guest type where available. The original Linux VMs used VMware's Debian 12 compatibility profile.
+2. For Windows 11, enable UEFI and Secure Boot, encrypt the VM files required for a virtual TPM, then add the Trusted Platform Module. Store the encryption password separately.
+3. Finish Windows setup. Install Splunk Enterprise on Debian and enable receiving on TCP 9997. Confirm the current Debian address with `hostname -I`.
+4. Install the Universal Forwarder inside the Windows guest. Merge [inputs.conf](inputs.conf) into the forwarder's local configuration and set the receiving destination in the installer.
+5. Run the [verification searches](verification.spl) individually in Splunk Web. Confirm the Debian source and all three Windows channels before marking collection complete.
+
+Splunk installation, forwarding and event arrival remain unverified. The [Kali launcher](Start-Kali.cmd) expects a local Kali/Kali.vmx beside the launcher. VM files and vendor installers are excluded.
+
+## VMware templates
+
+The three .vmx.example files document selected hardware settings. Create each VM and its virtual disk in Workstation using the table above. Select your own installer ISO in place of installer.iso. For Windows, configure encryption and the virtual TPM in Workstation. These templates omit machine identifiers and encrypted state.
