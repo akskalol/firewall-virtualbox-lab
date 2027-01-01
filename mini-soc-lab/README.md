@@ -8,7 +8,7 @@ This VMware Workstation lab brings Debian authentication logs and Windows event 
 | --- | ---: | ---: | ---: | --- |
 | Kali Linux 2026.4 | 2 | 2 GB | 25 GB | Booted and received a DHCP lease |
 | Debian 13 with Xfce | 2 | 4 GB | 50 GB | Splunk Enterprise 10.9.0.3 running. Splunk Web login verified |
-| Windows 11 Pro | 2 | 6 GB | 80 GB | Setup complete with virtual TPM. WIN11-SOC received a DHCP lease |
+| Windows 11 Pro | 2 | 6 GB | 80 GB | Virtual TPM enabled. Splunk Universal Forwarder installed and configured on WIN11-SOC |
 
 ## Windows 11 installation notes
 
@@ -26,7 +26,7 @@ Test-NetConnection 192.168.78.129 -Port 9997
 
 The test returned `TcpTestSucceeded : True`. This confirms that Windows could reach the receiver. The Debian address came from DHCP, so check it with `hostname -I` before repeating the test.
 
-The next step is to install the Windows Universal Forwarder and verify that Security, System and Application events appear in Splunk. Debian authentication log collection also remains unverified.
+The next step is to verify that Security, System and Application events appear in Splunk. Debian authentication log collection also remains unverified.
 
 ## Planned log flow
 
